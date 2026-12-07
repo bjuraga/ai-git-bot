@@ -66,14 +66,15 @@ public class ToolCatalog {
         return BuiltinToolDefinitions.namesOf(ToolKind.REPOSITORY);
     }
 
+    /** Configured validation binaries plus dedicated built-in validation tools. */
     public List<String> validationToolNames() {
-        return validationTools.names();
+        return executableValidationToolNames();
     }
 
-    /** Configured validation binaries plus dedicated built-in validation tools. */
+    /** Names accepted by the validation dispatcher, including native validation components. */
     public List<String> executableValidationToolNames() {
         List<String> names = new ArrayList<>(BuiltinToolDefinitions.namesOf(ToolKind.VALIDATION));
-        for (String configured : validationToolNames()) {
+        for (String configured : validationTools.names()) {
             if (!names.contains(configured)) names.add(configured);
         }
         return List.copyOf(names);
