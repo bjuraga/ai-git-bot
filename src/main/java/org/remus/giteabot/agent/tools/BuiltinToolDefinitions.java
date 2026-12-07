@@ -23,10 +23,10 @@ import static org.remus.giteabot.agent.tools.ToolSchemas.required;
 import static org.remus.giteabot.agent.tools.ToolSchemas.varargsSchema;
 
 /**
- * The declarations of every built-in (non-validation) tool, and the lookups over them. Each tool
- * is declared exactly once in {@link #ALL}; adding a new tool means appending one
- * {@link ToolDefinition} here and nowhere else. Validation tools are configuration, not
- * declarations — see {@link ValidationToolDefinitions}.
+ * The declarations of built-in tools, and the lookups over them. Each declared tool is
+ * declared exactly once in {@link #ALL}; adding one means appending one {@link ToolDefinition}
+ * here and nowhere else. Configured validation binaries are supplied separately by
+ * {@link ValidationToolDefinitions}.
  */
 final class BuiltinToolDefinitions {
 
