@@ -201,7 +201,7 @@ class ToolExecutionServiceTest {
 
         assertThat(script.success()).isFalse();
         assertThat(script.error()).isEqualTo("Validation tool 'execute' is not available. Available tools: [moon-ci, mvn]");
-        assertThat(npmResult.error()).isEqualTo("Validation tool 'npm' is not available. Available tools: [mvn]");
+        assertThat(npmResult.error()).isEqualTo("Validation tool 'npm' is not available. Available tools: [moon-ci, mvn]");
         assertThat(execute.calls).isEmpty();
         assertThat(npm.calls).isEmpty();
         verify(pathBinaryTool, never()).execute(any(), anyString(), anyList());
