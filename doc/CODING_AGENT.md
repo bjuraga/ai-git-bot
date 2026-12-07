@@ -62,6 +62,19 @@ See the full table in [AGENT.md](AGENT.md#configuration-reference) for the
 complete configuration reference including shared agent-budget, context, and
 validation knobs.
 
+## Moon monorepo validation
+
+The Coding Agent exposes a dedicated native `moon-ci` tool. Use it to validate changes in a
+Moon workspace instead of invoking `moon ci` through a generic validation command.
+
+The tool always runs `moon ci --affected local`. Moon determines affected projects from the
+current working tree, including the agent's uncommitted edits. It does not compare a base and
+head revision, so it works with the agent's shallow checkout and requires neither full Git
+history nor remote Git credentials. Optionally pass task targets such as `:build`, `:test`
+or `app:lint`; omit targets to run every affected task configured for CI.
+
+The tool requires Moon v2 or newer for the explicit `--affected local` source.
+
 ## Running it
 
 - **Automatically** when a coding bot is assigned to an issue.

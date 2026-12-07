@@ -60,6 +60,18 @@ class ToolCatalogTest {
     }
 
     @Test
+    void moonCiIsANativeCodingValidationTool() {
+        assertThat(catalog.kindOf("moon-ci")).isEqualTo(ToolKind.VALIDATION);
+        assertThat(catalog.executableValidationToolNames()).contains("moon-ci");
+        assertThat(catalog.nativeDescriptors(ToolRole.CODING, McpToolCatalog.empty(), null))
+                .extracting(ToolDescriptor::name).contains("moon-ci");
+        assertThat(catalog.nativeDescriptors(ToolRole.WRITER, McpToolCatalog.empty(), null))
+                .extracting(ToolDescriptor::name).doesNotContain("moon-ci");
+        assertThat(catalog.describeFor(ToolRole.CODING, "moon-ci")).orElseThrow()
+                .contains("--affected local", "full Git history");
+        assertThat(catalog.isSilent("moon-ci")).isFalse();
+    }
+    @Test
     void executeIsAValidationTool() {
         // `execute` is the repository-script validation tool: classification only,
         // its argument handling lives in ToolExecutionService.

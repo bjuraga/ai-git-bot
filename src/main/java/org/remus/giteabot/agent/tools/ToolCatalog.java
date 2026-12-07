@@ -70,6 +70,15 @@ public class ToolCatalog {
         return validationTools.names();
     }
 
+    /** Configured validation binaries plus dedicated built-in validation tools. */
+    public List<String> executableValidationToolNames() {
+        List<String> names = new ArrayList<>(BuiltinToolDefinitions.namesOf(ToolKind.VALIDATION));
+        for (String configured : validationToolNames()) {
+            if (!names.contains(configured)) names.add(configured);
+        }
+        return List.copyOf(names);
+    }
+
     /**
      * Filtered variants returning only those names that intersect with
      * {@code allowedBuiltinTools}. A {@code null} {@code allowed} set means

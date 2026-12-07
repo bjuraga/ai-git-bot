@@ -63,7 +63,7 @@ public class ToolExecutionService {
      * {@link ToolCatalog#validationToolNames()}.
      */
     public ToolResult executeTool(Workspace workspace, String tool, List<String> arguments) {
-        return dispatch(ToolKind.VALIDATION, workspace, tool, arguments, catalog.validationToolNames());
+        return dispatch(ToolKind.VALIDATION, workspace, tool, arguments, catalog.executableValidationToolNames());
     }
 
     /**

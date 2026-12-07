@@ -140,6 +140,15 @@ class ToolExecutionServiceTest {
     // ---- validation -------------------------------------------------------
 
     @Test
+    void validationCall_nativeMoonCiIsAvailableWithoutOperatorValidationConfiguration() {
+        config.getValidation().setAvailableTools(List.of("mvn"));
+        RecordingTool moonCi = new RecordingTool("moon-ci");
+        ToolResult result = service(moonCi).executeTool(WORKSPACE, "moon-ci", List.of(":build"));
+        assertThat(result).isSameAs(moonCi.result);
+        assertThat(moonCi.calls).containsExactly(List.of(":build"));
+        verify(pathBinaryTool, never()).execute(any(), anyString(), anyList());
+    }
+    @Test
     void validationCall_aDedicatedComponentHandlesItsName() {
         ToolResult result = service().executeTool(WORKSPACE, "npm", List.of("test"));
 
