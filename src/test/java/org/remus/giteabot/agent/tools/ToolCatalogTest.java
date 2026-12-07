@@ -63,6 +63,11 @@ class ToolCatalogTest {
     void moonCiIsANativeCodingValidationTool() {
         assertThat(catalog.kindOf("moon-ci")).isEqualTo(ToolKind.VALIDATION);
         assertThat(catalog.executableValidationToolNames()).contains("moon-ci");
+        // The admin whitelist is populated from validationToolNames(), so native tools
+        // must be included there as well as in the runtime dispatcher catalogue.
+        assertThat(catalog.validationToolNames()).contains("moon-ci");
+        assertThat(catalog.validationToolNames(Set.of("moon-ci"))).containsExactly("moon-ci");
+        assertThat(catalog.builtinToolNames(ToolRole.CODING)).contains("moon-ci");
         assertThat(catalog.nativeDescriptors(ToolRole.CODING, McpToolCatalog.empty(), null))
                 .extracting(ToolDescriptor::name).contains("moon-ci");
         assertThat(catalog.nativeDescriptors(ToolRole.WRITER, McpToolCatalog.empty(), null))
