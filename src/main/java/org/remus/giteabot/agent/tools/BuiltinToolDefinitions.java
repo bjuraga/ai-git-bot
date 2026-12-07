@@ -314,14 +314,14 @@ final class BuiltinToolDefinitions {
 
             // ---- Moon CI (coding validation; local working-tree affected detection) ----
             entry("moon-ci", ToolKind.VALIDATION, EnumSet.of(ToolRole.CODING),
-                    "Run Moon's CI pipeline for the current workspace changes. Always uses 
-                            + "moon ci --affected local, which derives affected projects from the 
-                            + "working tree (including uncommitted changes) and does not require full 
-                            + "Git history, a merge base, or remote Git access. Optionally provide 
-                            + "target selectors such as :build, :test, or app:lint; do not 
+                    "Run Moon's CI pipeline for the current workspace changes. Always uses "
+                            + "`moon ci --affected local`, which derives affected projects from the "
+                            + "working tree (including uncommitted changes) and does not require full "
+                            + "Git history, a merge base, or remote Git access. Optionally provide "
+                            + "target selectors such as `:build`, `:test`, or `app:lint`; do not "
                             + "pass CLI flags. Requires Moon v2 or newer on PATH.",
                     objectSchema(arrayProp("targets",
-                            "Optional Moon task targets to run (for example [:build, :test, app:lint]). 
+                            "Optional Moon task targets to run (for example :build, :test, app:lint). "
                                     + "Omit or pass an empty array to run all affected CI tasks.")))
                 .withHint("**Validate a Moon monorepo**: use moon-ci instead of a generic shell/execute command. It runs moon ci --affected local, so it works with the agent's shallow checkout and uncommitted changes."),
             // ---- agent-control tool (dispatched before the tool families) ----
