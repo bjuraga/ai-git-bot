@@ -70,6 +70,10 @@ class ToolCatalogTest {
         assertThat(catalog.builtinToolNames(ToolRole.CODING)).contains("moon-ci");
         assertThat(catalog.nativeDescriptors(ToolRole.CODING, McpToolCatalog.empty(), null))
                 .extracting(ToolDescriptor::name).contains("moon-ci");
+        assertThat(catalog.nativeDescriptors(ToolRole.CODING, McpToolCatalog.empty(), Set.of("moon-ci")))
+                .extracting(ToolDescriptor::name).containsExactly("moon-ci");
+        assertThat(catalog.nativeDescriptors(ToolRole.CODING, McpToolCatalog.empty(), Set.of("mvn")))
+                .extracting(ToolDescriptor::name).doesNotContain("moon-ci");
         assertThat(catalog.nativeDescriptors(ToolRole.WRITER, McpToolCatalog.empty(), null))
                 .extracting(ToolDescriptor::name).doesNotContain("moon-ci");
         assertThat(catalog.describeFor(ToolRole.CODING, "moon-ci")).orElseThrow()
